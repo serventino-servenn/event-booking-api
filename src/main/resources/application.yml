@@ -1,12 +1,16 @@
 spring:
   application:
-    name: my-app
+    name: event-booking
   jpa:
     hibernate:
-      ddl-auto: validate # Lets Flyway manage tables instead of Hibernate
+      ddl-auto: validate
     open-in-view: false
   flyway:
     enabled: true
+  docker:
+    compose:
+      skip:
+        in-tests: false
 
 management:
   endpoints:
