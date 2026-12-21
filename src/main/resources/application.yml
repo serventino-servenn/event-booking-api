@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: my-app
+  jpa:
+    hibernate:
+      ddl-auto: validate # Lets Flyway manage tables instead of Hibernate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
