@@ -1,9 +1,9 @@
 package com.eventbookingapi.controller;
 
+
 import static org.hamcrest.Matchers.greaterThanOrEqualTo;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-
 import com.eventbookingapi.repository.BookingRepository;
 import com.eventbookingapi.repository.UserRepository;
 import java.time.LocalDate;
@@ -153,4 +153,3 @@ class BookingControllerIntegrationTest {
                 .andExpect(jsonPath("$.status").value("CANCELLED"));
     }
 }
-

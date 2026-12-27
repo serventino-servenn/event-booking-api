@@ -1,6 +1,5 @@
 package com.eventbookingapi.service;
 
-
 import com.eventbookingapi.dto.BookingRequest;
 import com.eventbookingapi.dto.BookingResponse;
 import com.eventbookingapi.dto.VenueOccupancyResponse;

@@ -1,6 +1,5 @@
 package com.eventbookingapi.controller;
 
-
 import com.eventbookingapi.dto.VenueOccupancyResponse;
 import com.eventbookingapi.service.BookingService;
 import java.util.List;
@@ -21,4 +20,5 @@ public class AdminController {
         return bookingService.getSystemOccupancy();
     }
 }
+
 

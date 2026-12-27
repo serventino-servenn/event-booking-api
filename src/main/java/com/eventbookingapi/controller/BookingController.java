@@ -36,5 +36,3 @@ public class BookingController {
         return bookingService.cancelBooking(id, authentication.getName());
     }
 }
-
-

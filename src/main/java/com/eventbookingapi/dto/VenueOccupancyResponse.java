@@ -1,7 +1,8 @@
 package com.eventbookingapi.dto;
 
+
 public record VenueOccupancyResponse(
-        Long  venueId,
+        Long venueId,
         String venueName,
         String location,
         int capacity,
