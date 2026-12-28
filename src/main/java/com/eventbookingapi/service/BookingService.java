@@ -3,6 +3,7 @@ package com.eventbookingapi.service;
 import com.eventbookingapi.dto.BookingRequest;
 import com.eventbookingapi.dto.BookingResponse;
 import com.eventbookingapi.dto.VenueOccupancyResponse;
+import com.eventbookingapi.event.BookingConfirmedEvent;
 import com.eventbookingapi.model.Booking;
 import com.eventbookingapi.model.BookingStatus;
 import com.eventbookingapi.model.User;
@@ -19,6 +20,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.context.ApplicationEventPublisher;
+
+
+
+
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +34,8 @@ public class BookingService {
     private final VenueRepository venueRepository;
     private final UserRepository userRepository;
     private final PricingService pricingService;
+    private final ApplicationEventPublisher eventPublisher;
+
 
     @Transactional
     public BookingResponse createBooking(String userEmail, BookingRequest request) {
@@ -57,7 +65,18 @@ public class BookingService {
         Booking booking = new Booking(venue, user, request.startDate(), request.endDate(), totalPriceCents);
         Booking saved = bookingRepository.save(booking);
 
+        eventPublisher.publishEvent(new BookingConfirmedEvent(
+                saved.getId(),
+                user.getEmail(),
+                venue.getName(),
+                saved.getStartDate(),
+                saved.getEndDate(),
+                saved.getTotalPriceCents()
+        ));
+
         return BookingResponse.from(saved);
+
+
     }
 
     @Transactional(readOnly = true)
