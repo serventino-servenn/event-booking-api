@@ -52,3 +52,11 @@ jobs:
           SPRING_DATASOURCE_PASSWORD: postgres
           SPRING_DOCKER_COMPOSE_SKIP_IN_TESTS: "true"
         run: ./mvnw -B clean verify
+
+      - name: Upload JaCoCo coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+
